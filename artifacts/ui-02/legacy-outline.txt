@@ -1,0 +1,29 @@
+
+<>
+<html>
+<head>
+<meta>
+<meta>
+<meta>
+<meta>
+<title>Varyaa · Thoughtful corporate gifting
+</title>
+
+</head>
+
+<body>
+<div #app>
+</div>
+
+<div #modal-root>
+</div>
+
+<div #toast .toast>
+</div>
+
+<div #print-area>
+</div>
+
+</body>
+
+</html>

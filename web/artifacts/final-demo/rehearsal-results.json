@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-27T11:10:28.476Z",
+  "origin": "http://127.0.0.1:5173",
+  "dataSource": "postgresql_api",
+  "hrEmail": "final-demo-hr-1798369828476@example.com",
+  "employeeEmail": "final-demo-emp-1798369828476@example.com",
+  "companyName": "Final Demo Co 1798369828476",
+  "steps": [],
+  "screens": [],
+  "connectivity": {},
+  "consoleErrors": [
+    "Access to fetch at 'http://localhost:5173/api/v1/auth/session' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Credentials' header in the response is '' which must be 'true' when the request's credentials mode is 'include'.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:5173/api/v1/auth/session' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Credentials' header in the response is '' which must be 'true' when the request's credentials mode is 'include'.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:5173/api/v1/auth/register' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The value of the 'Access-Control-Allow-Credentials' header in the response is '' which must be 'true' when the request's credentials mode is 'include'.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "urls": {},
+  "fatal": "Error: No Mailpit OTP for final-demo-hr-1798369828476@example.com",
+  "finishedAt": "2026-12-27T11:10:49.902Z"
+}

@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Varyaa UI-05 visual gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ivory:#faf8f2;--olive:#314634;--clay:#984529}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--ivory);color:var(--olive)}
+header{padding:1rem 1.25rem;background:#fff;border-bottom:1px solid #e8e4d8;position:sticky;top:0;z-index:2}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0 0 .5rem;font-size:1.5rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+input,select{padding:.4rem .6rem;border:1px solid #ccc;border-radius:6px}
+main{padding:1rem;display:grid;gap:1rem}
+.card{background:#fff;border:1px solid #e8e4d8;border-radius:10px;padding:1rem}
+.card h2{margin:.2rem 0;font-size:1rem}
+.meta{font-size:.85rem;opacity:.85;margin-bottom:.5rem}
+.badge{display:inline-block;padding:.15rem .45rem;border-radius:4px;font-size:.75rem;font-weight:600}
+.badge.MATCHED{background:#e6f4ea;color:#1e4620}
+.badge.ACCEPTABLE{background:#fef7e0;color:#6d4c00}
+.badge.NEEDS{background:#fde8e8;color:#8a1f11}
+.badge.UNVERIFIED{background:#eee;color:#444}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.5rem}
+.row img{width:100%;height:auto;border:1px solid #ddd;background:#fff}
+.cmp{margin-top:.5rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>UI-05 visual verification gallery</h1>
+<div class="toolbar">
+<label>Search <input type="search" id="q" placeholder="Screen ID or name"></label>
+<label>Role <select id="role"><option value="">All</option>
+<option value="public">Public</option><option value="auth">Auth</option><option value="company">Company</option>
+<option value="recipient">Recipient</option><option value="admin">Admin</option><option value="finance">Finance</option></select></label>
+<label>Status <select id="status"><option value="">All</option>
+<option>MATCHED</option><option>ACCEPTABLE APPROVED DIFFERENCE</option><option>NEEDS FIX</option><option>UNVERIFIED</option><option>APPROVED EXCLUSION</option></select></label>
+</div>
+</header>
+<main id="grid">
+<article class="card" data-id="P01" data-name="homepage — first arrival" data-role="public" data-status="ACCEPTABLE APPROVED DIFFERENCE">
+<h2>P01 · Homepage — first arrival</h2>
+<p class="meta">/ · <span class="badge ACCEPTABLE">ACCEPTABLE APPROVED DIFFERENCE</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/P01-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/P01.png">Open side-by-side sheet (P01)</a></p>
+<p class="meta">Buyer-inclusive headline (MAP req 18); hero composition aligned in UI-02.</p>
+</article>
+<article class="card" data-id="P02" data-name="explore gifts — catalogue" data-role="public" data-status="MATCHED">
+<h2>P02 · Explore Gifts — catalogue</h2>
+<p class="meta">/gifts · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P02-gifts-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/P02.png">Open side-by-side sheet (P02)</a></p>
+<p class="meta">Minor spacing vs legacy; bands and filters present.</p>
+</article>
+<article class="card" data-id="P03" data-name="gift detail — image and variants" data-role="public" data-status="MATCHED">
+<h2>P03 · Gift detail — image and variants</h2>
+<p class="meta">/gifts/:slug · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P03-detail-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/P03.png">Open side-by-side sheet (P03)</a></p>
+<p class="meta">Gallery tabs differ from P04/P05 separate refs.</p>
+</article>
+<article class="card" data-id="P04" data-name="gift detail — greeting-card gallery view" data-role="public" data-status="UNVERIFIED">
+<h2>P04 · Gift detail — greeting-card gallery view</h2>
+<p class="meta">/gifts/:slug (gallery tab) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Dedicated greeting-card gallery state not isolated in ui-05 capture.</p>
+</article>
+<article class="card" data-id="P05" data-name="gift detail — specifications expanded" data-role="public" data-status="UNVERIFIED">
+<h2>P05 · Gift detail — specifications expanded</h2>
+<p class="meta">/gifts/:slug (specs expanded) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P05.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Expanded specifications state not captured.</p>
+</article>
+<article class="card" data-id="P06" data-name="how it works" data-role="public" data-status="MATCHED">
+<h2>P06 · How It Works</h2>
+<p class="meta">/how · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P06.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P06-how-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="P07" data-name="why varyaa" data-role="public" data-status="MATCHED">
+<h2>P07 · Why Varyaa</h2>
+<p class="meta">/why · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P07.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P07-why-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="P08" data-name="frequently asked questions" data-role="public" data-status="MATCHED">
+<h2>P08 · Frequently Asked Questions</h2>
+<p class="meta">/faq · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P08.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P08-faq-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta">No-platform-fee copy present.</p>
+</article>
+<article class="card" data-id="P09" data-name="talk to us — public enquiry" data-role="public" data-status="MATCHED">
+<h2>P09 · Talk to Us — public enquiry</h2>
+<p class="meta">/enquiry · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P09.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P09-enquiry-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="P10" data-name="legal and privacy page layout" data-role="public" data-status="MATCHED">
+<h2>P10 · Legal and privacy page layout</h2>
+<p class="meta">/legal/terms · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P10.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P10-terms-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="P11" data-name="public login help" data-role="public" data-status="MATCHED">
+<h2>P11 · Public login Help</h2>
+<p class="meta">/login/help · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P11.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-02/after/P11-login-help-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="P12" data-name="public login help — request dialog" data-role="public" data-status="UNVERIFIED">
+<h2>P12 · Public login Help — request dialog</h2>
+<p class="meta">/login/help (dialog) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P12.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Help request dialog not captured in ui-05.</p>
+</article>
+<article class="card" data-id="L01" data-name="login — company / hr" data-role="auth" data-status="MATCHED">
+<h2>L01 · Login — Company / HR</h2>
+<p class="meta">/login/company · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/L01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-01/after/company-login-live-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta">Split panel auth from UI-01.</p>
+</article>
+<article class="card" data-id="L02" data-name="company registration" data-role="auth" data-status="MATCHED">
+<h2>L02 · Company registration</h2>
+<p class="meta">/login/company (register) · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/L02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Same route as L01; registration fields visible.</p>
+</article>
+<article class="card" data-id="L03" data-name="login — recipient" data-role="auth" data-status="MATCHED">
+<h2>L03 · Login — Recipient</h2>
+<p class="meta">/login/recipient · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/L03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-01/after/recipient-login-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="L04" data-name="login — varyaa admin" data-role="auth" data-status="MATCHED">
+<h2>L04 · Login — Varyaa Admin</h2>
+<p class="meta">/internal/admin/login · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/L04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="../ui-01/after/admin-login-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="L05" data-name="admin authenticator challenge" data-role="auth" data-status="UNVERIFIED">
+<h2>L05 · Admin authenticator challenge</h2>
+<p class="meta">/internal/admin/login (TOTP) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/L05.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Authenticator step requires seeded admin secret; not screenshot.</p>
+</article>
+<article class="card" data-id="L06" data-name="recipient with no eligible campaign" data-role="auth" data-status="UNVERIFIED">
+<h2>L06 · Recipient with no eligible campaign</h2>
+<p class="meta">/login/recipient (no campaign) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/L06.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">State shown after OTP when ineligible; fixture-dependent.</p>
+</article>
+<article class="card" data-id="H01" data-name="company / hr overview" data-role="company" data-status="MATCHED">
+<h2>H01 · Company / HR Overview</h2>
+<p class="meta">/app/company | /app/workspace · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/H01-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/H01.png">Open side-by-side sheet (H01)</a></p>
+<p class="meta">Demo dashboard; live workspace uses same shell (UI-03).</p>
+</article>
+<article class="card" data-id="H02" data-name="notifications" data-role="company" data-status="UNVERIFIED">
+<h2>H02 · Notifications</h2>
+<p class="meta">/app/workspace (alerts) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Notifications on live dashboard; demo uses simplified alerts.</p>
+</article>
+<article class="card" data-id="H03" data-name="campaign list" data-role="company" data-status="MATCHED">
+<h2>H03 · Campaign list</h2>
+<p class="meta">/app/company/campaigns · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/H03-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/H03.png">Open side-by-side sheet (H03)</a></p>
+<p class="meta"></p>
+</article>
+<article class="card" data-id="H04" data-name="campaign detail — overview" data-role="company" data-status="NEEDS FIX">
+<h2>H04 · Campaign detail — Overview</h2>
+<p class="meta">/app/company/campaigns/:id · <span class="badge NEEDS">NEEDS FIX</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Overview tab styling lean vs legacy H04 reference.</p>
+</article>
+<article class="card" data-id="H05" data-name="campaign detail — recipients" data-role="company" data-status="NEEDS FIX">
+<h2>H05 · Campaign detail — Recipients</h2>
+<p class="meta">campaign detail · Recipients · <span class="badge NEEDS">NEEDS FIX</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H05.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Participation table density vs legacy.</p>
+</article>
+<article class="card" data-id="H06" data-name="campaign detail — gift collection" data-role="company" data-status="UNVERIFIED">
+<h2>H06 · Campaign detail — Gift collection</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H06.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H07" data-name="campaign detail — orders" data-role="company" data-status="UNVERIFIED">
+<h2>H07 · Campaign detail — Orders</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H07.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H08" data-name="campaign detail — finance" data-role="company" data-status="UNVERIFIED">
+<h2>H08 · Campaign detail — Finance</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H08.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H09" data-name="duplicate an unpaid campaign" data-role="company" data-status="UNVERIFIED">
+<h2>H09 · Duplicate an unpaid campaign</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H09.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A25" data-name="admin extends the paid campaign deadline" data-role="admin" data-status="UNVERIFIED">
+<h2>A25 · Admin extends the paid campaign deadline</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A25.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A26" data-name="admin cancels a paid campaign" data-role="admin" data-status="UNVERIFIED">
+<h2>A26 · Admin cancels a paid campaign</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A26.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H12" data-name="correct recipient contact" data-role="company" data-status="UNVERIFIED">
+<h2>H12 · Correct recipient contact</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H12.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H13" data-name="replace an unselected leaver" data-role="company" data-status="UNVERIFIED">
+<h2>H13 · Replace an unselected leaver</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H13.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H14" data-name="add a late joiner" data-role="company" data-status="UNVERIFIED">
+<h2>H14 · Add a late joiner</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H14.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H15" data-name="late-joiner incremental funding" data-role="company" data-status="UNVERIFIED">
+<h2>H15 · Late-joiner incremental funding</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H15.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H16" data-name="manual reminder schedule" data-role="company" data-status="UNVERIFIED">
+<h2>H16 · Manual reminder schedule</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H16.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H17" data-name="master recipient list" data-role="company" data-status="UNVERIFIED">
+<h2>H17 · Master recipient list</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H17.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H18" data-name="add or edit master recipient" data-role="company" data-status="UNVERIFIED">
+<h2>H18 · Add or edit master recipient</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H18.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H19" data-name="recipient csv / xlsx import" data-role="company" data-status="UNVERIFIED">
+<h2>H19 · Recipient CSV / XLSX import</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H19.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H20" data-name="import validation and errors" data-role="company" data-status="UNVERIFIED">
+<h2>H20 · Import validation and errors</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H20.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H21" data-name="finance & reports" data-role="company" data-status="UNVERIFIED">
+<h2>H21 · Finance & Reports</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H21.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H22" data-name="team & permissions" data-role="company" data-status="UNVERIFIED">
+<h2>H22 · Team & Permissions</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H22.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H23" data-name="add or manage a teammate" data-role="company" data-status="UNVERIFIED">
+<h2>H23 · Add or manage a teammate</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H23.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H24" data-name="sensitive-action identity check" data-role="company" data-status="UNVERIFIED">
+<h2>H24 · Sensitive-action identity check</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H24.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H25" data-name="company settings and offices" data-role="company" data-status="UNVERIFIED">
+<h2>H25 · Company settings and offices</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H25.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H26" data-name="add or edit office address" data-role="company" data-status="UNVERIFIED">
+<h2>H26 · Add or edit office address</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H26.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H27" data-name="hr help & support" data-role="company" data-status="UNVERIFIED">
+<h2>H27 · HR Help & support</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H27.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H28" data-name="hr help request" data-role="company" data-status="UNVERIFIED">
+<h2>H28 · HR Help request</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H28.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W01" data-name="campaign wizard — details" data-role="company" data-status="MATCHED">
+<h2>W01 · Campaign wizard — Details</h2>
+<p class="meta">campaign wizard · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/W01-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/W01.png">Open side-by-side sheet (W01)</a></p>
+<p class="meta">Step 1 details; deeper steps UNVERIFIED individually.</p>
+</article>
+<article class="card" data-id="W02" data-name="campaign wizard — branding" data-role="company" data-status="UNVERIFIED">
+<h2>W02 · Campaign wizard — Branding</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W03" data-name="campaign wizard — recipients & budgets" data-role="company" data-status="UNVERIFIED">
+<h2>W03 · Campaign wizard — Recipients & budgets</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W04" data-name="campaign wizard — gifts & delivery" data-role="company" data-status="UNVERIFIED">
+<h2>W04 · Campaign wizard — Gifts & delivery</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W05" data-name="campaign wizard — billing & review" data-role="company" data-status="UNVERIFIED">
+<h2>W05 · Campaign wizard — Billing & review</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W05.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W06" data-name="campaign wizard — payment & launch" data-role="company" data-status="UNVERIFIED">
+<h2>W06 · Campaign wizard — Payment & launch</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W06.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W07" data-name="razorpay demo checkout" data-role="company" data-status="UNVERIFIED">
+<h2>W07 · Razorpay demo checkout</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W07.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W08" data-name="pending payment confirmation" data-role="company" data-status="UNVERIFIED">
+<h2>W08 · Pending payment confirmation</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W08.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W09" data-name="campaign launch success" data-role="company" data-status="UNVERIFIED">
+<h2>W09 · Campaign launch success</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W09.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W10" data-name="unpaid campaign edit confirmation" data-role="company" data-status="UNVERIFIED">
+<h2>W10 · Unpaid campaign edit confirmation</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W10.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="F01" data-name="finance-only payment page" data-role="finance" data-status="UNVERIFIED">
+<h2>F01 · Finance-only payment page</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/F01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="F02" data-name="expired quote" data-role="finance" data-status="UNVERIFIED">
+<h2>F02 · Expired quote</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/F02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="F03" data-name="invalidated or unknown finance link" data-role="finance" data-status="UNVERIFIED">
+<h2>F03 · Invalidated or unknown finance link</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/F03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="F04" data-name="payment received" data-role="finance" data-status="UNVERIFIED">
+<h2>F04 · Payment received</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/F04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R01" data-name="recipient — my gifts" data-role="recipient" data-status="UNVERIFIED">
+<h2>R01 · Recipient — My gifts</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R02" data-name="recipient gift collection" data-role="recipient" data-status="MATCHED">
+<h2>R02 · Recipient gift collection</h2>
+<p class="meta">/app/gifts | /app/demo/employee · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/R02-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/R02.png">Open side-by-side sheet (R02)</a></p>
+<p class="meta">UI-04 hero/timeline restored.</p>
+</article>
+<article class="card" data-id="R03" data-name="recipient gift detail" data-role="recipient" data-status="UNVERIFIED">
+<h2>R03 · Recipient gift detail</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R04" data-name="recipient delivery details" data-role="recipient" data-status="UNVERIFIED">
+<h2>R04 · Recipient delivery details</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R05" data-name="final irreversible gift confirmation" data-role="recipient" data-status="UNVERIFIED">
+<h2>R05 · Final irreversible gift confirmation</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R05.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R06" data-name="recipient gift confirmed" data-role="recipient" data-status="UNVERIFIED">
+<h2>R06 · Recipient gift confirmed</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R06.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R07" data-name="my orders — delivery history" data-role="recipient" data-status="UNVERIFIED">
+<h2>R07 · My orders — delivery history</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R07.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R08" data-name="recipient help" data-role="recipient" data-status="UNVERIFIED">
+<h2>R08 · Recipient Help</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R08.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R09" data-name="order-linked help request" data-role="recipient" data-status="UNVERIFIED">
+<h2>R09 · Order-linked Help request</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R09.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R10" data-name="account and session controls" data-role="recipient" data-status="UNVERIFIED">
+<h2>R10 · Account and session controls</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R10.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R11" data-name="gift out of stock — re-selection" data-role="recipient" data-status="UNVERIFIED">
+<h2>R11 · Gift out of stock — re-selection</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R11.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R12" data-name="selection deadline passed" data-role="recipient" data-status="UNVERIFIED">
+<h2>R12 · Selection deadline passed</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R12.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A01" data-name="admin operational overview" data-role="admin" data-status="MATCHED">
+<h2>A01 · Admin operational overview</h2>
+<p class="meta">/internal/admin/overview · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/A01-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/A01.png">Open side-by-side sheet (A01)</a></p>
+<p class="meta">Portal shell UI-04; metrics differ with fixture data.</p>
+</article>
+<article class="card" data-id="A02" data-name="companies" data-role="admin" data-status="UNVERIFIED">
+<h2>A02 · Companies</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A03" data-name="company profile and hr contact" data-role="admin" data-status="UNVERIFIED">
+<h2>A03 · Company profile and HR contact</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A04" data-name="admin campaign list" data-role="admin" data-status="UNVERIFIED">
+<h2>A04 · Admin campaign list</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A05" data-name="admin campaign details" data-role="admin" data-status="UNVERIFIED">
+<h2>A05 · Admin campaign details</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A05.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A06" data-name="admin campaign operational update" data-role="admin" data-status="UNVERIFIED">
+<h2>A06 · Admin campaign operational update</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A06.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A07" data-name="gift catalogue management" data-role="admin" data-status="MATCHED">
+<h2>A07 · Gift catalogue management</h2>
+<p class="meta">/internal/admin/catalogue · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A07.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/A07-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/A07.png">Open side-by-side sheet (A07)</a></p>
+<p class="meta"></p>
+</article>
+<article class="card" data-id="A08" data-name="gift catalogue editor" data-role="admin" data-status="UNVERIFIED">
+<h2>A08 · Gift catalogue editor</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A08.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A09" data-name="stock change confirmation" data-role="admin" data-status="UNVERIFIED">
+<h2>A09 · Stock change confirmation</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A09.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A10" data-name="orders and bulk fulfilment" data-role="admin" data-status="MATCHED">
+<h2>A10 · Orders and bulk fulfilment</h2>
+<p class="meta">/internal/admin/orders · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A10.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/A10-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/A10.png">Open side-by-side sheet (A10)</a></p>
+<p class="meta"></p>
+</article>
+<article class="card" data-id="A11" data-name="order details and status update" data-role="admin" data-status="UNVERIFIED">
+<h2>A11 · Order details and status update</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A11.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A12" data-name="manual substitution note" data-role="admin" data-status="UNVERIFIED">
+<h2>A12 · Manual substitution note</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A12.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A13" data-name="procurement grouping" data-role="admin" data-status="UNVERIFIED">
+<h2>A13 · Procurement grouping</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A13.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A14" data-name="payments and financial exceptions" data-role="admin" data-status="UNVERIFIED">
+<h2>A14 · Payments and financial exceptions</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A14.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A15" data-name="manual financial follow-up" data-role="admin" data-status="UNVERIFIED">
+<h2>A15 · Manual financial follow-up</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A15.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A16" data-name="invoice document management" data-role="admin" data-status="UNVERIFIED">
+<h2>A16 · Invoice document management</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A16.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A17" data-name="upload an invoice" data-role="admin" data-status="UNVERIFIED">
+<h2>A17 · Upload an invoice</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A17.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A18" data-name="help and issue queue" data-role="admin" data-status="NEEDS FIX">
+<h2>A18 · Help and issue queue</h2>
+<p class="meta">/internal/admin/support · <span class="badge NEEDS">NEEDS FIX</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A18.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/A18-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta">Queue layout thinner than A18 reference.</p>
+</article>
+<article class="card" data-id="A19" data-name="issue detail and private notes" data-role="admin" data-status="UNVERIFIED">
+<h2>A19 · Issue detail and private notes</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A19.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A20" data-name="public enquiry queue" data-role="admin" data-status="MATCHED">
+<h2>A20 · Public enquiry queue</h2>
+<p class="meta">/internal/admin/enquiries · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A20.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/A20-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta">Panel class corrected in UI-05 (portal-panel).</p>
+</article>
+<article class="card" data-id="A21" data-name="enquiry follow-up" data-role="admin" data-status="UNVERIFIED">
+<h2>A21 · Enquiry follow-up</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A21.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A22" data-name="audit trail" data-role="admin" data-status="UNVERIFIED">
+<h2>A22 · Audit trail</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A22.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A23" data-name="platform settings — tax, bands and pins" data-role="admin" data-status="MATCHED">
+<h2>A23 · Platform settings — tax, bands and PINs</h2>
+<p class="meta">/internal/admin/settings · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A23.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/A23-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta"></p>
+</article>
+<article class="card" data-id="A24" data-name="unused budgets — manual outcome" data-role="admin" data-status="UNVERIFIED">
+<h2>A24 · Unused budgets — manual outcome</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A24.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="D01" data-name="screen directory and review tools" data-role="other" data-status="APPROVED EXCLUSION">
+<h2>D01 · Screen directory and review tools</h2>
+<p class="meta">(see MAP / flows) · <span class="badge ">APPROVED EXCLUSION</span></p>
+<div class="row">
+<figure><img src="../../private/screens/D01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Design-only directory.</p>
+</article>
+<article class="card" data-id="H01-E" data-name="welcome to your first campaign" data-role="company" data-status="UNVERIFIED">
+<h2>H01-E · Welcome to your first campaign</h2>
+<p class="meta">/app/company (first campaign) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H01-E.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Empty-state variant not isolated in capture.</p>
+</article>
+<article class="card" data-id="H29" data-name="private order details for hr" data-role="company" data-status="UNVERIFIED">
+<h2>H29 · Private order details for HR</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H29.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H30" data-name="recipient directory before import" data-role="company" data-status="UNVERIFIED">
+<h2>H30 · Recipient directory before import</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H30.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H31" data-name="finance before the first quotation" data-role="company" data-status="UNVERIFIED">
+<h2>H31 · Finance before the first quotation</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H31.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="H32" data-name="account menu and compact navigation" data-role="company" data-status="UNVERIFIED">
+<h2>H32 · Account menu and compact navigation</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H32.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W11" data-name="scheduled campaign after payment" data-role="company" data-status="APPROVED EXCLUSION">
+<h2>W11 · Scheduled campaign after payment</h2>
+<p class="meta">(see MAP / flows) · <span class="badge ">APPROVED EXCLUSION</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W11.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Scheduled launch excluded per DECISIONS.</p>
+</article>
+<article class="card" data-id="A27" data-name="proof for the final delivery stage" data-role="admin" data-status="APPROVED EXCLUSION">
+<h2>A27 · Proof for the final delivery stage</h2>
+<p class="meta">(see MAP / flows) · <span class="badge ">APPROVED EXCLUSION</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A27.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Proof gate excluded per DECISIONS.</p>
+</article>
+<article class="card" data-id="A28" data-name="labels and packing list" data-role="admin" data-status="UNVERIFIED">
+<h2>A28 · Labels and packing list</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A28.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="D02" data-name="compare brand directions" data-role="other" data-status="APPROVED EXCLUSION">
+<h2>D02 · Compare brand directions</h2>
+<p class="meta">(see MAP / flows) · <span class="badge ">APPROVED EXCLUSION</span></p>
+<div class="row">
+<figure><img src="../../private/screens/D02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Design-only.</p>
+</article>
+<article class="card" data-id="D03" data-name="alternate homepage typography" data-role="other" data-status="APPROVED EXCLUSION">
+<h2>D03 · Alternate homepage typography</h2>
+<p class="meta">(see MAP / flows) · <span class="badge ">APPROVED EXCLUSION</span></p>
+<div class="row">
+<figure><img src="../../private/screens/D03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Design-only.</p>
+</article>
+<article class="card" data-id="H33" data-name="campaign list before the first draft" data-role="company" data-status="UNVERIFIED">
+<h2>H33 · Campaign list before the first draft</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H33.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A29" data-name="employees who have yet to choose" data-role="admin" data-status="NEEDS FIX">
+<h2>A29 · Employees who have yet to choose</h2>
+<p class="meta">/internal/admin/communications · <span class="badge NEEDS">NEEDS FIX</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A29.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="actual/A29-1440x900.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+
+<p class="meta">Filters use generic admin-panel vs full legacy table.</p>
+</article>
+<article class="card" data-id="M01" data-name="mobile homepage" data-role="public" data-status="ACCEPTABLE APPROVED DIFFERENCE">
+<h2>M01 · Mobile homepage</h2>
+<p class="meta">/ · <span class="badge ACCEPTABLE">ACCEPTABLE APPROVED DIFFERENCE</span></p>
+<div class="row">
+<figure><img src="../../private/screens/M01.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="mobile/M01-390x844.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/M01.png">Open side-by-side sheet (M01)</a></p>
+<p class="meta">Same headline approval as P01; responsive pass ui-02.</p>
+</article>
+<article class="card" data-id="M02" data-name="mobile hr overview" data-role="company" data-status="MATCHED">
+<h2>M02 · Mobile HR overview</h2>
+<p class="meta">/app/company · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/M02.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="mobile/M02-390x844.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/M02.png">Open side-by-side sheet (M02)</a></p>
+<p class="meta"></p>
+</article>
+<article class="card" data-id="M03" data-name="mobile recipient collection" data-role="recipient" data-status="MATCHED">
+<h2>M03 · Mobile recipient collection</h2>
+<p class="meta">/app/demo/employee · <span class="badge MATCHED">MATCHED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/M03.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="mobile/M03-390x844.png" alt="actual"><figcaption>React capture</figcaption></figure>
+</div>
+<p class="cmp"><a href="comparison/M03.png">Open side-by-side sheet (M03)</a></p>
+<p class="meta"></p>
+</article>
+<article class="card" data-id="H34" data-name="viewer / auditor overview" data-role="company" data-status="UNVERIFIED">
+<h2>H34 · Viewer / Auditor overview</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/H34.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="P13" data-name="enquiry received" data-role="public" data-status="UNVERIFIED">
+<h2>P13 · Enquiry received</h2>
+<p class="meta">/enquiry (success) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/P13.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Post-submit confirmation needs live API or scripted submit.</p>
+</article>
+<article class="card" data-id="R13" data-name="office delivery confirmation" data-role="recipient" data-status="UNVERIFIED">
+<h2>R13 · Office delivery confirmation</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R13.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="R14" data-name="digital gift delivery" data-role="recipient" data-status="UNVERIFIED">
+<h2>R14 · Digital gift delivery</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/R14.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="W12" data-name="office delivery in campaign details" data-role="company" data-status="UNVERIFIED">
+<h2>W12 · Office delivery in campaign Details</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W12.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="D04" data-name="studio typography in the hr overview" data-role="other" data-status="APPROVED EXCLUSION">
+<h2>D04 · Studio typography in the HR overview</h2>
+<p class="meta">(see MAP / flows) · <span class="badge ">APPROVED EXCLUSION</span></p>
+<div class="row">
+<figure><img src="../../private/screens/D04.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Design-only.</p>
+</article>
+<article class="card" data-id="D05" data-name="studio typography in the gift pool" data-role="other" data-status="APPROVED EXCLUSION">
+<h2>D05 · Studio typography in the gift pool</h2>
+<p class="meta">(see MAP / flows) · <span class="badge ">APPROVED EXCLUSION</span></p>
+<div class="row">
+<figure><img src="../../private/screens/D05.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">Design-only.</p>
+</article>
+<article class="card" data-id="W13" data-name="proforma quotation and order summary" data-role="company" data-status="UNVERIFIED">
+<h2>W13 · Proforma quotation and order summary</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/W13.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A30" data-name="office packing list" data-role="admin" data-status="UNVERIFIED">
+<h2>A30 · Office packing list</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A30.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+<article class="card" data-id="A31" data-name="printable name labels" data-role="admin" data-status="UNVERIFIED">
+<h2>A31 · Printable name labels</h2>
+<p class="meta">(see MAP / flows) · <span class="badge UNVERIFIED">UNVERIFIED</span></p>
+<div class="row">
+<figure><img src="../../private/screens/A31.png" alt="reference"><figcaption>Reference</figcaption></figure>
+<p>No capture</p>
+</div>
+
+<p class="meta">No automated capture route or fixture for this disposition.</p>
+</article>
+</main>
+<script>
+const q=document.getElementById('q'),role=document.getElementById('role'),status=document.getElementById('status'),grid=document.getElementById('grid');
+function filt(){
+  const t=(q.value||'').toLowerCase(),r=role.value,s=status.value;
+  grid.querySelectorAll('.card').forEach(el=>{
+    const ok=(!t||el.dataset.id.toLowerCase().includes(t)||el.dataset.name.includes(t))
+      &&(!r||el.dataset.role===r)&&(!s||el.dataset.status===s);
+    el.classList.toggle('hidden',!ok);
+  });
+}
+[q,role,status].forEach(el=>el.addEventListener('input',filt));
+</script>
+</body></html>

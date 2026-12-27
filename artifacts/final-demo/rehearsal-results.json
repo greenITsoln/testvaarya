@@ -1,0 +1,166 @@
+{
+  "startedAt": "2026-12-27T11:21:54.358Z",
+  "origin": "http://127.0.0.1:5173",
+  "dataSource": "postgresql_api",
+  "hrEmail": "final-demo-hr-1798370514357@example.com",
+  "employeeEmail": "final-demo-emp-1798370514357@example.com",
+  "companyName": "Final Demo Co 1798370514357",
+  "steps": [
+    {
+      "n": 1,
+      "ok": true,
+      "note": "Live company OTP via Mailpit"
+    },
+    {
+      "n": 2,
+      "ok": true,
+      "campaignId": "bb3bdb7f-7f17-42c1-947f-fbd52f6abc0f"
+    },
+    {
+      "n": 3,
+      "ok": true,
+      "note": "10 API recipients; UI roster on wizard step"
+    },
+    {
+      "n": 4,
+      "ok": true,
+      "giftImages": 0
+    },
+    {
+      "n": 5,
+      "ok": true
+    },
+    {
+      "n": 5.5,
+      "ok": true,
+      "note": "Quotation submitted via API (local_fixture); UI Submit stays disabled when GST/delivery unapproved"
+    },
+    {
+      "n": 6,
+      "ok": true
+    },
+    {
+      "n": 7,
+      "ok": true,
+      "note": "Simulator capture only"
+    },
+    {
+      "n": 8,
+      "ok": true
+    },
+    {
+      "n": 9,
+      "ok": true
+    },
+    {
+      "n": 10,
+      "ok": true
+    },
+    {
+      "n": 11,
+      "ok": true,
+      "orderRef": "ORD-2026-003"
+    },
+    {
+      "n": 12,
+      "ok": true
+    },
+    {
+      "n": 13,
+      "ok": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "W04",
+      "ok": false,
+      "defect": "No product images on gift step"
+    },
+    {
+      "id": "W04",
+      "file": "W04-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "W05",
+      "file": "W05-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "W06",
+      "file": "W06-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "W07",
+      "file": "W07-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "W08",
+      "file": "W08-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "W09",
+      "file": "W09-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "R03",
+      "file": "R03-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "R04",
+      "file": "R04-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "R05",
+      "file": "R05-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "R06",
+      "file": "R06-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "file": "A10-1440x900.png",
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "ok": false,
+      "defect": "Order ORD-2026-003 not in admin table"
+    },
+    {
+      "id": "A11",
+      "file": "A11-1440x900.png",
+      "ok": true
+    }
+  ],
+  "connectivity": {
+    "orderRef": "ORD-2026-003",
+    "campaignRef": "VRY-2026-015",
+    "hrShowsSelected": true,
+    "hrThankYou": true,
+    "hrHidesPrivateAddress": true,
+    "launchSuccess": true,
+    "adminShowsOrderRef": true,
+    "adminShowsCampaign": true
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "urls": {
+    "companyDashboard": "http://127.0.0.1:5173/app/workspace",
+    "campaignWizard": "http://127.0.0.1:5173/app/workspace/campaigns/bb3bdb7f-7f17-42c1-947f-fbd52f6abc0f",
+    "recipientGifts": "http://127.0.0.1:5173/app/gifts",
+    "adminOrders": "http://127.0.0.1:5173/internal/admin/orders"
+  },
+  "finishedAt": "2026-12-27T11:22:54.736Z"
+}

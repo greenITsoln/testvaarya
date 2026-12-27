@@ -1,0 +1,559 @@
+openapi: 3.0.3
+info:
+  title: Varyaa API
+  version: 0.14.0
+  description: >
+    Identity and sessions. Registration and sign-in use email OTP. Admin
+    sign-in uses a primary credential and authenticator TOTP. Session tokens
+    are HttpOnly cookies and are not returned in JSON. OTP and TOTP values
+    are never returned by the API. Company creation by platform admin remains
+    a separate authenticated operation.
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local development
+paths:
+  /livez:
+    get:
+      summary: Process liveness
+      description: Does not check the database.
+      responses:
+        '200':
+          description: Process is running
+          content:
+            text/plain:
+              schema: { type: string, enum: [ok] }
+  /readyz:
+    get:
+      summary: Database readiness
+      responses:
+        '200':
+          description: Database answered a ping
+          content:
+            text/plain:
+              schema: { type: string, enum: [ok] }
+        '503':
+          description: Database is unavailable
+          content:
+            text/plain:
+              schema: { type: string, enum: [unavailable] }
+  /api/v1/status:
+    get:
+      summary: Public service status
+      responses:
+        '200':
+          description: Service metadata
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, presentedAt]
+                properties:
+                  service: { type: string, enum: [varyaa] }
+                  presentedAt: { type: string, format: date-time, description: Asia/Kolkata presentation }
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /api/v1/companies:
+    post:
+      summary: Create a company
+      description: Requires a future authenticated platform admin. This phase does not issue sessions.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                legalName: { type: string }
+      responses:
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /api/v1/auth/register:
+    post:
+      summary: Start company registration
+      description: Sends a registration code when the email is new. The response does not reveal whether the email exists and never contains the code.
+      responses:
+        '200':
+          description: Generic pending response
+        '422':
+          description: Missing consent or invalid registration fields
+  /api/v1/auth/register/verify:
+    post:
+      summary: Finish registration
+      description: Creates the company, user, owner membership, and consent records in one transaction and sets a session cookie.
+      responses:
+        '201':
+          description: Authenticated company session
+        '401':
+          description: Invalid, expired, superseded, reused, or locked code
+        '409':
+          description: Email was already registered
+  /api/v1/auth/company/otp:
+    post:
+      summary: Send a company login code
+      responses:
+        '200':
+          description: Generic pending response
+        '429':
+          description: Resend cooldown or rate limit
+  /api/v1/auth/company/verify:
+    post:
+      summary: Verify a company login code
+      responses:
+        '200':
+          description: Session cookie set
+        '401':
+          description: Code was not accepted
+  /api/v1/auth/recipient/otp:
+    post:
+      summary: Send a recipient login code
+      description: No campaign or company information is returned.
+  /api/v1/auth/recipient/verify:
+    post:
+      summary: Verify a recipient login code
+      description: Eligibility is resolved only after the code is accepted. No eligible campaign returns the fixed no-campaign message and no session.
+  /api/v1/auth/session:
+    get:
+      summary: Restore the current session
+      responses:
+        '200':
+          description: Current audience, memberships, and a CSRF token
+        '401':
+          description: Missing, expired, or revoked session
+  /api/v1/auth/logout:
+    post:
+      summary: Revoke the current session
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema: { type: string }
+      responses:
+        '204':
+          description: Session revoked
+        '403':
+          description: CSRF check failed
+  /api/v1/auth/logout-all:
+    post:
+      summary: Revoke every session for the signed-in user
+  /api/v1/auth/sensitive/otp:
+    post:
+      summary: Send a fresh code for a sensitive company change
+  /api/v1/auth/sensitive/verify:
+    post:
+      summary: Mark the session freshly verified for ten minutes
+  /api/v1/me/sensitive-check:
+    post:
+      summary: Require a fresh OTP
+      responses:
+        '204':
+          description: A fresh code is still valid
+        '403':
+          description: Fresh verification is required
+  /api/v1/me/companies/{id}:
+    get:
+      summary: Read one company for the signed-in member
+      description: Another company's id is not found. The caller role is taken from the session.
+      responses:
+        '200':
+          description: Company membership
+        '404':
+          description: No membership for this company
+  /api/v1/admin/login:
+    post:
+      summary: Check the admin primary credential
+      description: Public registration is not available. A successful password returns a short-lived TOTP challenge id.
+  /api/v1/admin/totp:
+    post:
+      summary: Complete admin sign-in
+      description: Rejects an invalid code and a replayed time step.
+  /api/v1/admin/recovery:
+    post:
+      summary: Start admin authenticator recovery
+  /api/v1/admin/recovery/confirm:
+    post:
+      summary: Confirm the replacement authenticator
+  /api/v1/companies/{id}:
+    get:
+      summary: Read a company profile for a member
+    patch:
+      summary: Update company profile fields
+  /api/v1/companies/{id}/team:
+    get:
+      summary: List company memberships
+    post:
+      summary: Add a pending teammate
+      description: Access starts only after the existing email OTP sign-in. Requires a fresh OTP.
+  /api/v1/companies/{id}/offices:
+    post:
+      summary: Add an office
+      description: Rejects a fourth active office and a PIN outside the configured fixture. Production rejects every PIN until an approved list exists.
+  /api/v1/companies/{id}/billing:
+    put:
+      summary: Update billing defaults
+      description: Requires a fresh OTP. GSTIN is format-only.
+  /api/v1/companies/{id}/logo:
+    post:
+      summary: Upload a company logo
+      description: Validates the bytes, not only the filename. Replacing a logo clears placement approval.
+  /api/v1/companies/{id}/files/{fileId}:
+    get:
+      summary: Download a company file
+      description: Requires membership in that company. No filesystem path is returned.
+  /api/v1/admin/companies/{id}/recover:
+    post:
+      summary: Restore a company owner
+      description: Requires an authenticated Varyaa Admin and a reason. Does not impersonate the company.
+  /api/v1/catalogue/products:
+    get:
+      summary: Public catalogue
+      description: Omits prices, vendors, procurement cost, HSN, GST and internal notes.
+  /api/v1/enquiries:
+    post:
+      summary: Submit a public enquiry
+  /api/v1/admin/catalogue/products:
+    post:
+      summary: Create a catalogue product
+  /api/v1/admin/alerts:
+    get:
+      summary: Admin dashboard alerts
+  /api/v1/companies/{id}/recipients:
+    get:
+      summary: List company recipients
+      description: Owner, HR Manager and Viewer can read. Search, active status, budget group, department, band, sort and page are supported. Counts include the company total plus active and inactive totals.
+    post:
+      summary: Add one recipient
+      description: Owner and HR Manager only. Employee ID is optional. A stable internal reference is generated. Duplicate email or supplied employee ID in the same company is rejected. No user account is created.
+  /api/v1/companies/{id}/recipients/{recipientId}:
+    get:
+      summary: Read one recipient
+    patch:
+      summary: Update HR-managed recipient fields
+      description: Does not change active status. Does not accept an employee-confirmed private address.
+  /api/v1/companies/{id}/recipients/{recipientId}/activate:
+    post:
+      summary: Activate a recipient
+  /api/v1/companies/{id}/recipients/{recipientId}/deactivate:
+    post:
+      summary: Deactivate a recipient
+      description: The master record is kept. Deactivation does not delete history.
+  /api/v1/companies/{id}/recipient-options:
+    get:
+      summary: Budget groups, departments and active bands for the directory
+  /api/v1/companies/{id}/recipient-template.csv:
+    get:
+      summary: Download the CSV template
+      description: Header row plus one EXAMPLE ONLY row.
+  /api/v1/companies/{id}/recipient-template.xlsx:
+    get:
+      summary: Download the Excel template
+  /api/v1/companies/{id}/recipient-imports:
+    post:
+      summary: Preview a CSV or XLSX import
+      description: Parses and validates on the server. Does not insert master recipients. Limits are 2 MB upload, 20 MB decompressed workbook and 5,000 data rows. These limits are per file, not a directory cap.
+  /api/v1/companies/{id}/recipient-imports/{batchId}:
+    get:
+      summary: Read one company-owned import preview
+  /api/v1/companies/{id}/recipient-imports/{batchId}/confirm:
+    post:
+      summary: Confirm an import
+      description: Inserts valid rows in one transaction. A second confirm returns the original result. Mixed files require acceptValid. Expired and cross-company batches are rejected.
+  /api/v1/companies/{id}/recipient-imports/{batchId}/cancel:
+    post:
+      summary: Cancel an unconfirmed import
+  /api/v1/companies/{id}/recipient-imports/{batchId}/errors.csv:
+    get:
+      summary: Download the row error report
+      description: Formula-like values are prefixed so a spreadsheet does not execute them.
+  /api/v1/companies/{id}/recipient-export.csv:
+    get:
+      summary: Export employee name, email and phone
+      description: Owner and HR Manager only. Addresses and procurement fields are excluded.
+  /api/v1/admin/companies/{id}/employees.csv:
+    get:
+      summary: Admin export of employee name, email and phone
+      description: Platform admin only. Pending campaign links are not included.
+  /api/v1/companies/{id}/campaign-options:
+    get:
+      summary: Occasions, active budget bands and saved offices for the campaign wizard
+  /api/v1/companies/{id}/campaigns:
+    get:
+      summary: List company campaigns
+      description: Search by name or reference. Filter by status, occasion and period (week, month, quarter, six_months, twelve_months, all). Draft rows do not include payment or delivery facts.
+    post:
+      summary: Create a draft campaign
+      description: Allocates VRY-YYYY-NNN from the business-year counter. Idempotency-Key replays the same draft. Status remains draft.
+  /api/v1/companies/{id}/campaigns/{campaignId}:
+    get:
+      summary: Read one company campaign
+    patch:
+      summary: Update draft details
+      description: Requires the current version. A stale version returns 409. Office delivery must use an office owned by this company with a serviceable PIN.
+  /api/v1/companies/{id}/campaigns/{campaignId}/duplicate:
+    post:
+      summary: Duplicate a campaign into a new draft
+      description: Recipient copy is off unless copyRecipients is true. Payments, quotations, invoices, selections, orders and placement approvals are not copied.
+  /api/v1/companies/{id}/campaigns/{campaignId}/branding:
+    put:
+      summary: Save greeting and company-logo choice
+  /api/v1/companies/{id}/campaigns/{campaignId}/branding/logo:
+    post:
+      summary: Store a campaign logo
+      description: Saving as the company logo is limited to an owner. A new file supersedes placement approval.
+  /api/v1/companies/{id}/campaigns/{campaignId}/branding/approval:
+    post:
+      summary: Record logo placement approval
+      description: Stores the approving user, logo file, logo revision, template version packaging-v1 and time.
+  /api/v1/companies/{id}/campaigns/{campaignId}/branding/edit:
+    post:
+      summary: Show the branding step again
+  /api/v1/companies/{id}/campaigns/{campaignId}/participants:
+    get:
+      summary: Selected recipients and resolved budget source
+      description: Private employee-entered addresses are not returned.
+    put:
+      summary: Replace the selected recipient set
+  /api/v1/companies/{id}/campaigns/{campaignId}/budget:
+    put:
+      summary: Save budget allocation
+      description: The server ignores any client total. Precedence is override, imported band, group, then campaign default. excludeImportedDefaults drops imported bands without changing master recipients.
+  /api/v1/companies/{id}/campaigns/{campaignId}/budget-summary:
+    get:
+      summary: Authoritative draft gift subtotal in paise
+  /api/v1/companies/{id}/campaigns/{campaignId}/gifts:
+    get:
+      summary: Eligible gifts for assigned bands
+      description: Exact band match. Vendor cost is omitted. Variants do not increase the gift count.
+  /api/v1/companies/{id}/campaigns/{campaignId}/pool:
+    put:
+      summary: Exclude or restore gifts and save the unclaimed preference
+  /api/v1/companies/{id}/campaigns/{campaignId}/readiness:
+    get:
+      summary: Draft readiness for a later quotation
+      description: Does not create a quote, payment or live campaign. Ready drafts return the message Ready for billing and review.
+  /api/v1/companies/{id}/campaigns/{campaignId}/billing-preview:
+    get:
+      summary: Server billing preview
+      description: Gift subtotal, delivery, GST and total are computed in paise. Client totals are ignored. Incomplete commercial configuration returns pricing_configuration_required and does not invent a payable total.
+  /api/v1/companies/{id}/campaigns/{campaignId}/billing:
+    get:
+      summary: Campaign billing details
+    put:
+      summary: Save campaign billing
+      description: Company defaults change only when saveAsDefault is true. GSTIN and billing identity changes require a fresh OTP. GSTIN format is checked locally. There is no external GST lookup.
+  /api/v1/companies/{id}/campaigns/{campaignId}/quotation-preview:
+    get:
+      summary: Draft quotation PDF
+      description: Labelled DRAFT. Not a tax invoice. Refused when delivery or GST rules are not configured.
+  /api/v1/companies/{id}/campaigns/{campaignId}/submit:
+    post:
+      summary: Submit a campaign and issue a quotation
+      description: Requires Idempotency-Key, confirm=true and the reviewed calculationRevision. Sets the campaign to awaiting_payment. Does not capture payment or mark it live.
+  /api/v1/companies/{id}/campaigns/{campaignId}/quotations:
+    get:
+      summary: List quotation versions
+  /api/v1/companies/{id}/campaigns/{campaignId}/quotations/{quoteId}:
+    get:
+      summary: Read one quotation snapshot
+  /api/v1/companies/{id}/campaigns/{campaignId}/quotations/{quoteId}/pdf:
+    get:
+      summary: Download an issued quotation PDF
+  /api/v1/companies/{id}/campaigns/{campaignId}/quotations/{quoteId}/finance-link:
+    post:
+      summary: Replace the finance payment link
+      description: The previous token stops working, including links already printed on downloaded PDFs.
+  /api/v1/companies/{id}/campaigns/{campaignId}/return-to-draft:
+    post:
+      summary: Edit an unpaid campaign
+      description: Cancels the active unpaid quotation and revokes its finance link. Refuses when a payment operation is pending or captured.
+  /api/v1/companies/{id}/campaigns/{campaignId}/quotations/{quoteId}/revise:
+    post:
+      summary: Revise by returning the unpaid campaign to draft
+  /api/v1/finance/{token}:
+    get:
+      summary: Payment-only quotation view
+      description: Does not create a session. The token is redacted from access logs. Employee and vendor fields are not returned.
+  /api/v1/finance/{token}/pdf:
+    get:
+      summary: Payment-only quotation PDF
+  /api/v1/admin/pricing:
+    get:
+      summary: Read platform commercial pricing
+    put:
+      summary: Update platform commercial pricing
+      description: Varyaa Admin only. local_fixture is rejected in production.
+  /api/v1/admin/quotations:
+    get:
+      summary: Admin list of submitted quotations
+  /api/v1/companies/{id}/campaigns/{campaignId}/checkout/orders:
+    post:
+      summary: Create a provider order for the current quotation
+      description: The server uses the stored paise total and INR. A browser amount is ignored. An open order is reused. An uncertain provider result does not create another order.
+  /api/v1/companies/{id}/campaigns/{campaignId}/checkout/confirm:
+    post:
+      summary: Verify a Checkout signature
+      description: A valid browser signature moves the UI to pending confirmation. It does not mark the quotation paid.
+  /api/v1/companies/{id}/campaigns/{campaignId}/payment:
+    get:
+      summary: Persistent payment status for HR
+  /api/v1/finance/{token}/checkout/orders:
+    post:
+      summary: Create a provider order with a finance capability
+      description: Does not create an HR session. The token is redacted from access logs.
+  /api/v1/finance/{token}/checkout/confirm:
+    post:
+      summary: Verify a finance Checkout signature
+  /api/v1/finance/{token}/payment:
+    get:
+      summary: Payment status for a finance capability
+  /api/v1/webhooks/razorpay:
+    post:
+      summary: Razorpay webhook
+      description: Verifies the HMAC of the raw body with the webhook secret. An invalid signature changes nothing. Authenticated duplicate events are acknowledged. This route does not use a browser session or CSRF token.
+  /api/v1/admin/payment-exceptions:
+    get:
+      summary: Open payment exceptions for Varyaa Admin
+  /api/v1/companies/{id}/campaigns/{campaignId}/checkout/simulator:
+    post:
+      summary: Local simulator outcome
+      description: Registered only when APP_ENV is not production and the provider is the simulator. It runs the same capture service as a webhook.
+  /api/v1/finance/{token}/checkout/simulator:
+    post:
+      summary: Local simulator outcome for a finance link
+  /api/v1/companies/{id}/campaigns/{campaignId}/participation:
+    get:
+      summary: Funded, pending and replaced participants
+      description: Contact values are the campaign snapshot. Employee-entered private addresses are not returned.
+  /api/v1/companies/{id}/campaigns/{campaignId}/contact:
+    post:
+      summary: Edit contact
+      description: Corrects email or phone for one paid participant. Does not change the funded budget or create a payment. A new email must be verified and the previous campaign session is revoked.
+  /api/v1/companies/{id}/campaigns/{campaignId}/swap:
+    post:
+      summary: Swap an unselected funded recipient
+      description: The replacement must be an active same-company recipient in the same budget band and must not already be participating. The original entitlement paise is reused. No payment is created.
+  /api/v1/companies/{id}/campaigns/{campaignId}/late-joiners/preview:
+    post:
+      summary: Price late joiners
+      description: Uses the configured delivery and GST profile. Client totals are ignored. One person is allowed. The ten-person minimum does not apply.
+  /api/v1/companies/{id}/campaigns/{campaignId}/late-joiners:
+    post:
+      summary: Add late joiners and issue an incremental quotation
+      description: New people stay pending until that quotation is captured. The settled quotation is not overwritten.
+  /api/v1/companies/{id}/campaigns/{campaignId}/unused:
+    get:
+      summary: Unused gift principal
+      description: Historical principal, outstanding principal and the campaign preference. Tax and delivery adjustments are null until a policy is configured. The principal is not a refund.
+  /api/v1/companies/{id}/campaigns/{campaignId}/selection:
+    get:
+      summary: Phase 14 eligibility check
+      description: Reports funded, swapped, live, deadline, confirmed and settled state. It does not choose a gift.
+  /api/v1/companies/{id}/campaigns/{campaignId}/selection-commit:
+    post:
+      summary: Lock one funded entitlement
+      description: Transactional boundary for a later gift-selection phase. It stores a commitment and does not store a product, address or variant.
+  /api/v1/admin/campaigns/{campaignId}/deadline:
+    post:
+      summary: Extend a selection deadline
+      description: Varyaa Admin only. The new Asia/Kolkata day must be later and still in the future. Selected and settled entitlements stay locked.
+  /api/v1/admin/campaigns/{campaignId}/cancel:
+    post:
+      summary: Cancel a paid campaign
+      description: Varyaa Admin only. Invalidates unpaid quotations and finance links. Captured payments and settled quotations remain. No refund is issued.
+  /api/v1/admin/campaigns/{campaignId}/close:
+    post:
+      summary: Close one campaign at its selection deadline
+      description: Idempotent. Marks funded unclaimed entitlements expired and records unused principal once.
+  /api/v1/admin/deadlines/close:
+    post:
+      summary: Close every campaign whose selection deadline has passed
+      description: Same rules as close-deadlines. Safe to repeat.
+  /api/v1/admin/campaigns/{campaignId}/unused:
+    get:
+      summary: Admin unused-amount breakdown
+  /api/v1/admin/campaigns/{campaignId}/settlements:
+    post:
+      summary: Record a manual voucher or refund outcome
+      description: The type must match the stored campaign preference. Completion requires a configured pricing profile and an amount that matches whole unclaimed entitlements. No provider refund or voucher is purchased.
+  /api/v1/recipient/campaigns:
+    get:
+      summary: Campaigns for the verified recipient
+      description: Uses the session email. Returns no prices, budgets, or other people's records. An empty list includes "No campaign exists for this email."
+  /api/v1/recipient/campaigns/{campaignId}/gifts:
+    get:
+      summary: Approved gift collection for one entitlement
+      description: Exact funded band and submitted pool only. Category chips are flagged only when at least six gifts are eligible.
+  /api/v1/recipient/campaigns/{campaignId}/delivery:
+    post:
+      summary: Validate a delivery PIN
+      description: Unsupported PINs return the approved support sentence and 9511461158.
+  /api/v1/recipient/campaigns/{campaignId}/confirm:
+    post:
+      summary: Confirm one gift
+      description: Locks the funded entitlement, stores an immutable snapshot and creates one order in status Selected. A repeat of the same gift returns the existing order.
+  /api/v1/recipient/campaigns/{campaignId}/replace:
+    post:
+      summary: Confirm one pre-commitment replacement
+      description: Keeps the same order reference and entitlement. Refuses a committed order or a second replacement.
+  /api/v1/recipient/campaigns/{campaignId}/thank-you:
+    post:
+      summary: Store one predefined thank-you
+      description: Visible to the same company's HR participation screen. No email is sent.
+  /api/v1/recipient/orders:
+    get:
+      summary: Order history for the verified recipient
+  /api/v1/recipient/orders/{orderId}:
+    get:
+      summary: One order owned by the verified recipient
+      description: Another recipient receives not found.
+  /api/v1/admin/communications:
+    get:
+      summary: Admin recipient communications list
+      description: Funded, eligible recipients with invitation status, reminder counts, templates and simulated WhatsApp URLs. Opening or copying never marks sent.
+  /api/v1/admin/communications/pending-recipients.csv:
+    get:
+      summary: Not yet chosen recipient export
+      description: Name, email, phone, campaign login link and selection status for invited pending selections.
+  /api/v1/admin/communications/{campaignId}/{recipientId}/mark:
+    post:
+      summary: Record manual invitation or reminder send
+      description: Appends communication_events and updates recipient_communication_state. Idempotent when idempotencyKey repeats.
+  /api/v1/admin/orders/{orderId}/status:
+    post:
+      summary: Phase 15 status boundary
+      description: Sets one of the five delivery statuses and preserves the first commitment timestamp. It does not send messages or delivery codes.
+components:
+  responses:
+    Invalid:
+      description: Invalid request
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Unauthenticated:
+      description: Authentication is required
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    RateLimited:
+      description: Too many requests
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            requestId: { type: string }
+            fields:
+              type: object
+              additionalProperties: { type: string }

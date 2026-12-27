@@ -1,0 +1,38 @@
+# Optional container smoke stack. Does not change the default development compose.
+# Usage: docker compose -f compose.yaml -f compose.smoke.yaml --profile smoke up -d --wait --build
+services:
+  api-smoke:
+    profiles: ["smoke"]
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:19090:8080"
+    environment:
+      APP_ENV: test
+      PORT: "8080"
+      DATABASE_URL: postgresql://varyaa:varyaa_local@postgres:5432/varyaa_test
+      WEB_ORIGIN: http://127.0.0.1:5199
+      SESSION_SECRET: local-smoke-session-secret-32chars-minimum
+      OTP_PEPPER: local-smoke-otp-pepper-32chars-minimum
+      TOTP_ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      EMAIL_PROVIDER: memory
+      PAYMENT_PROVIDER: simulator
+      PAYMENT_MODE: local
+      FILE_ROOT: /data/files
+    volumes:
+      - varyaa_smoke_files:/data/files
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["/app/varyaa migrate && exec /app/varyaa"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/livez"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+volumes:
+  varyaa_smoke_files:

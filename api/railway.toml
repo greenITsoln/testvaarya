@@ -1,0 +1,11 @@
+# Railway service root must be api/ (this directory). Do not deploy without production authorisation.
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/livez"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
+# Run migrations once per deploy before traffic. Advisory locking prevents concurrent runners.
+preDeployCommand = ["/app/varyaa", "migrate"]

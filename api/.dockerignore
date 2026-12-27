@@ -1,0 +1,14 @@
+# Keep the build context small. Never copy secrets or local durable files.
+.env
+.env.*
+**/.env
+var/
+../var/
+.git
+.github
+**/*_test.go
+**/testdata/
+**/*.md
+Dockerfile
+.dockerignore
+railway.toml

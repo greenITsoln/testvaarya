@@ -1,0 +1,246 @@
+{
+  "before": [
+    {
+      "id": "H01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\H01-1440x900.png"
+    },
+    {
+      "id": "H04",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\H04-1440x900.png"
+    },
+    {
+      "id": "M02",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\M02-390x844.png"
+    },
+    {
+      "id": "H05",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\H05-1440x900.png"
+    },
+    {
+      "id": "W01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\W01-1440x900.png"
+    },
+    {
+      "id": "W04",
+      "vp": "1440x900",
+      "ok": false,
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /save recipients/i })\n"
+    },
+    {
+      "id": "W05",
+      "vp": "1440x900",
+      "ok": false,
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /save recipients/i })\n"
+    },
+    {
+      "id": "W09",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\W09-1440x900.png"
+    },
+    {
+      "id": "R01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\R01-1440x900.png"
+    },
+    {
+      "id": "R02",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\R02-1440x900.png"
+    },
+    {
+      "id": "M03",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\M03-390x844.png"
+    },
+    {
+      "id": "R03",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\R03-1440x900.png"
+    },
+    {
+      "id": "R04",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\R04-1440x900.png"
+    },
+    {
+      "id": "R06",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\R06-1440x900.png"
+    },
+    {
+      "id": "A01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\A01-1440x900.png"
+    },
+    {
+      "id": "A10",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\A10-1440x900.png"
+    },
+    {
+      "id": "A18",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\A18-1440x900.png"
+    },
+    {
+      "id": "A29",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\A29-1440x900.png"
+    },
+    {
+      "id": "M02",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\M02-390x844.png"
+    },
+    {
+      "id": "M03",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\before\\M03-390x844.png"
+    }
+  ],
+  "after": [
+    {
+      "id": "H01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\H01-1440x900.png"
+    },
+    {
+      "id": "H04",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\H04-1440x900.png"
+    },
+    {
+      "id": "M02",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\M02-390x844.png"
+    },
+    {
+      "id": "H05",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\H05-1440x900.png"
+    },
+    {
+      "id": "W01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\W01-1440x900.png"
+    },
+    {
+      "id": "W04",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\W04-1440x900.png"
+    },
+    {
+      "id": "W05",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\W05-1440x900.png"
+    },
+    {
+      "id": "W09",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\W09-1440x900.png"
+    },
+    {
+      "id": "R01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\R01-1440x900.png"
+    },
+    {
+      "id": "R02",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\R02-1440x900.png"
+    },
+    {
+      "id": "M03",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\M03-390x844.png"
+    },
+    {
+      "id": "R03",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\R03-1440x900.png"
+    },
+    {
+      "id": "R04",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\R04-1440x900.png"
+    },
+    {
+      "id": "R06",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\R06-1440x900.png"
+    },
+    {
+      "id": "A01",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\A01-1440x900.png"
+    },
+    {
+      "id": "A10",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\A10-1440x900.png"
+    },
+    {
+      "id": "A18",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\A18-1440x900.png"
+    },
+    {
+      "id": "A29",
+      "vp": "1440x900",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\A29-1440x900.png"
+    },
+    {
+      "id": "M02",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\M02-390x844.png"
+    },
+    {
+      "id": "M03",
+      "vp": "390x844",
+      "ok": true,
+      "file": "..\\artifacts\\theme-03\\after\\M03-390x844.png"
+    }
+  ]
+}

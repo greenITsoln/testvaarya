@@ -1,0 +1,726 @@
+[
+  {
+    "route": "company-register",
+    "viewport": "1920x1080",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the demo privacy summary and ",
+        "labelToInput": -16,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": 0,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register-live",
+    "viewport": "1920x1080",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Display name (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the Terms, Privacy and Data P",
+        "labelToInput": null,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": null,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register",
+    "viewport": "1440x900",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the demo privacy summary and ",
+        "labelToInput": -16,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": 0,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register-live",
+    "viewport": "1440x900",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Display name (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the Terms, Privacy and Data P",
+        "labelToInput": null,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": null,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register",
+    "viewport": "1366x768",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the demo privacy summary and ",
+        "labelToInput": -16,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": 0,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register-live",
+    "viewport": "1366x768",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Display name (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the Terms, Privacy and Data P",
+        "labelToInput": null,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": null,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register",
+    "viewport": "768x1024",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the demo privacy summary and ",
+        "labelToInput": -35,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": 0,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register-live",
+    "viewport": "768x1024",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Display name (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 17,
+        "inputHeight": 52
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the Terms, Privacy and Data P",
+        "labelToInput": null,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": null,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register",
+    "viewport": "390x844",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the demo privacy summary and ",
+        "labelToInput": -35,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": 0,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register-live",
+    "viewport": "390x844",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Display name (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the Terms, Privacy and Data P",
+        "labelToInput": null,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": null,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register",
+    "viewport": "360x800",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the demo privacy summary and ",
+        "labelToInput": -35,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": 0,
+    "primaryHeight": 45
+  },
+  {
+    "route": "company-register-live",
+    "viewport": "360x800",
+    "overflowX": 0,
+    "fieldGaps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fields": [
+      {
+        "name": "Company legal name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Website (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "HR contact name",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Work email",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Display name (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Phone",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Designation (optional)",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "Company size (optional)Select…Under 1010",
+        "labelToInput": 7,
+        "inputHeight": 42
+      },
+      {
+        "name": "I agree to the Terms, Privacy and Data P",
+        "labelToInput": null,
+        "inputHeight": 17
+      }
+    ],
+    "consentToSubmit": 0,
+    "submitToUtility": null,
+    "primaryHeight": 45
+  }
+]

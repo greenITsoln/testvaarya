@@ -1,0 +1,8 @@
+.env
+.env.*
+!**/.env.example
+private/*.pdf
+private/legacy.html
+*.pem
+*.key
+*.dump

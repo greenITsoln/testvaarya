@@ -1,0 +1,11 @@
+employee_id,name,email,phone,budget_group,department,active,band,address_line_1,address_line_2,city,state,pin
+,Sample Person 1,person1@example.com,9000000001,Team,Design,yes,1500,,,,,
+E02,Sample Person 2,person2@example.com,9000000002,Team,Design,yes,1500,,,,,
+E03,Sample Person 3,person3@example.com,9000000003,Team,Design,yes,1500,,,,,
+E04,Sample Person 4,person4@example.com,9000000004,Team,Design,yes,1500,,,,,
+E05,Sample Person 5,person5@example.com,9000000005,Team,Design,yes,1500,,,,,
+E06,Sample Person 6,person6@example.com,9000000006,Team,Design,yes,1500,,,,,
+E07,Sample Person 7,person7@example.com,9000000007,Team,Design,yes,1500,,,,,
+E08,Sample Person 8,person8@example.com,9000000008,Team,Design,yes,1500,,,,,
+E09,Sample Person 9,person9@example.com,9000000009,Lead,Design,yes,2500,,,,,
+E10,Sample Person 10,person10@example.com,9000000010,Lead,Design,yes,2500,,,,,

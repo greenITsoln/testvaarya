@@ -1,0 +1,19 @@
+{
+ "note":"Fictional fixtures only. INR paise. No commercial rate assumed. Create actual integration tests for these cases in their phases.",
+ "budgets":[{"count":8,"unit":150000},{"count":2,"unit":250000}],
+ "subtotal":1700000,
+ "examples":[
+  ["03","9 valid participants","reject"],
+  ["03","10 people, two stocked distinct products per assigned band","allow"],
+  ["10","two variants of one gift in a band","reject"],
+  ["10","capture 2026-12-26 20:00 IST, default deadline","2027-01-02 inclusive, arrival Jan 7–10"],
+  ["11","quote age exactly 15 days","block"],
+  ["12","valid capture twice","one effective ledger entry and activation"],
+  ["12","capture of superseded order","manual exception"],
+  ["13","one pending participant in each band after cutoff","400000 paise unused before tax rules"],
+  ["14","two competing confirmations","one active gift"],
+  ["14","fixture only allowed PIN 226010, input 000000","reject"],
+  ["15","open WhatsApp without mark","still pending"],
+  ["16","same normalized invoice number concurrently within same scope","one accepted"]
+ ]
+}

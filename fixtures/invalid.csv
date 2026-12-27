@@ -1,0 +1,6 @@
+employee_id,name,email,phone,budget_group,department,active,band,address_line_1,address_line_2,city,state,pin
+,Sample Person 1,person1@example.com,9000000001,Team,Design,yes,1500,,,,,
+E02,Sample Person 2,PERSON1@example.com,9000000002,Team,Design,yes,1500,,,,,
+E03,Sample Person 3,person3@example.com,9000000003,,Design,yes,1500,,,,,
+E04,Sample Person 4,invalid,9000000004,Team,Design,yes,1500,,,,,
+E02,Sample Person 5,person5@example.com,9000000005,Team,Design,yes,1500,,,,,

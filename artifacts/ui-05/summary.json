@@ -1,0 +1,12 @@
+{
+  "totals": {
+    "mapped": 127,
+    "applicable": 120,
+    "matched": 23,
+    "acceptable": 2,
+    "needsFix": 4,
+    "unverified": 91,
+    "excluded": 7
+  },
+  "rows": 127
+}

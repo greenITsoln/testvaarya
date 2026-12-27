@@ -1,0 +1,508 @@
+[
+  {
+    "id": "01",
+    "name": "Workspace and test harness",
+    "model": "Composer",
+    "scope": [],
+    "changes": [
+      "D"
+    ],
+    "screens": [],
+    "brief": "Create web/ (Vite React TS strict, router, Vitest, Testing Library, npm lock), api/ (Go module + HTTP /livez and /readyz, timeouts, graceful shutdown), compose.yaml (local Postgres healthcheck and separate disposable test DB). Document Windows commands and exact tool versions in RUN.md. Serve a shell via a typed client interface. Separate demo entrypoint and build directory from normal build. Include pinned Playwright in web with two viewport projects, webServer auto-start, test isolation, trace on failure. Wire scripts from docs/TEST.md, CI and example env. No real connections. Add a test of the gates themselves. Do not implement all tables here.",
+    "tests": "Load shell, deep link and unknown route. Assert demo banner present only in demo output. Build strict TS, hit Go liveness and test clean shutdown. Prove a failed test returns nonzero."
+  },
+  {
+    "id": "02",
+    "name": "Public site and visual system",
+    "model": "Composer",
+    "scope": [
+      "2",
+      "19",
+      "copy8"
+    ],
+    "changes": [
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "screens": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "M01"
+    ],
+    "brief": "Implement accessible header, footer, WhatsApp, /, /gifts, /gifts/:slug, why, how, faq, enquiry, login help and five policy routes. Read docs/UI.md. Use reusable components, original local imagery or labelled illustrations. Reference Snappy only for interaction simplicity. Build fixture catalogue search, bands, categories, gallery and specifications. Connect enquiry via demo adapter. SEO titles, canonical, privacy-safe CTA event interface. Start campaign leads to /login/company. Placeholders private only.",
+    "tests": "Check both CTA paths, filter clear, unavailable product, validation, keyboard navigation, mobile WhatsApp position and absence of public unit prices. Verify exact pricing line under actions and FAQ."
+  },
+  {
+    "id": "03",
+    "name": "Company demo and campaign wizard",
+    "model": "Composer",
+    "scope": [
+      "6",
+      "8",
+      "9",
+      "copy8"
+    ],
+    "changes": [
+      "03",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "20",
+      "C"
+    ],
+    "screens": [
+      "L01",
+      "L02",
+      "H01-E",
+      "H01",
+      "H17",
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W09",
+      "W12",
+      "M02"
+    ],
+    "brief": "Demo adapter only. Implement reusable registration, simulated verification, company shell and guided wizard. Populate ten fictional people from fixtures via explicit Load sample. Use docs/FLOW.md. Show validation, save/resume in session memory, quote, simulated payment and Live dashboard. Reuse the state in 04. Supply an existing-company shortcut, first-time checklist and reset. Disable unfinished routes with clear labels. No real messages, uploads or payments.",
+    "tests": "Walk new and returning paths. Check Others, 9 vs 10, missing budget, one eligible gift, saved branding invalidation, invalid office and double submit. Verify default dates using fixed clock, mixed budget subtotal and pricing line."
+  },
+  {
+    "id": "04",
+    "name": "Partner demo and rehearsal",
+    "model": "Composer",
+    "scope": [
+      "copy9"
+    ],
+    "changes": [
+      "01",
+      "02",
+      "12",
+      "13",
+      "14",
+      "15",
+      "24",
+      "25",
+      "26",
+      "27",
+      "A",
+      "B"
+    ],
+    "screens": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R13",
+      "A01",
+      "A10",
+      "A29",
+      "H05",
+      "M03"
+    ],
+    "brief": "Using the same demo state, connect simulated payment to invite list, role switch, Admin filters, manual messaging preview, employee greeting, choice, delivery and confirmation, HR progress, thanks, Admin fulfilment and tracking. Simulate WhatsApp locally without navigating. Add a demo-only step chooser and reset, read docs/DEMO.md. Use countdown relative to fixture clock. Clearly disclose simulation throughout. Never include role switch in default build.",
+    "tests": "Run docs/DEMO.md in both viewports. Confirm one choice, no visible price to employee, no private address to HR, role-to-role updates and reset. Capture review screenshots and a rehearsal time. Stop here before production track."
+  },
+  {
+    "id": "05",
+    "name": "PostgreSQL and service boundaries",
+    "model": "Reason",
+    "scope": [
+      "1",
+      "4",
+      "12",
+      "18",
+      "20",
+      "29"
+    ],
+    "changes": [
+      "D"
+    ],
+    "screens": [],
+    "brief": "After design signoff build Go service boundaries, pgx pool, ordered migrations and test transactions. Read docs/DATA.md. Start users, companies, memberships, sessions, consents, audit, file metadata and outbox. Each following phase adds its own schema and updates docs/schema.md and OpenAPI. Implement request IDs, safe errors, origin policy, typed TS HTTP adapter, time injection, transactional audit and config checks. Wire actual DB readiness. Keep demo DI isolated.",
+    "tests": "Empty install → migrate → restart → migrate. Test rollback on error, duplicate key mapping, timeouts, readiness loss/recovery, redacted logs and reject demo adapters or missing required config outside isolated tests."
+  },
+  {
+    "id": "06",
+    "name": "Identity and sessions",
+    "model": "Reason",
+    "scope": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "21",
+      "copy8"
+    ],
+    "changes": [],
+    "screens": [
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06",
+      "H24",
+      "R10"
+    ],
+    "brief": "Implement Go auth, real registration/consent and sign-in UI, AWS SES OTP adapter + test double, atomic limits, cookie revocation, CSRF and fresh OTP. Admin private login with primary credential, authenticator TOTP, bootstrap and documented recovery. No Admin tab. Bind verified identity to server-authorised memberships. No campaign context before verification. No public demo bypass. Use audited libraries. Keep actual provider smoke as separate operator step.",
+    "tests": "Attempt 5 failures, early resend at 59s, valid at 60s, expiry at 10m, superseded and concurrent replay, generic response, consent unchecked, sign-out all, tenant switching, CSRF, TOTP replay, session timeouts. No secret in logs or storage in clear."
+  },
+  {
+    "id": "07",
+    "name": "Company, team and file access",
+    "model": "Reason",
+    "scope": [
+      "1",
+      "4",
+      "6",
+      "18"
+    ],
+    "changes": [],
+    "screens": [
+      "H22",
+      "H23",
+      "H24",
+      "H25",
+      "H26",
+      "H32",
+      "H34",
+      "A02",
+      "A03"
+    ],
+    "brief": "Implement company settings, optional display name fallback, profile via user ID, saved greeting, up to three offices with approved PIN, teammate add by verified email, grant permissions, owner promotion, Admin recovery and contact change. Protect uploads through private store interface with test adapter and scoped downloads. Add persistent adapter in 17. Implement Viewer read restrictions and cross-company authorization tests at repository and HTTP layers.",
+    "tests": "Reject fourth office, unapproved PIN, stale OTP for sensitive fields, simultaneous final-owner removals, viewer writes, foreign IDs and file fetches. Verify contact change audit, rename propagation and MIME mismatch refusal."
+  },
+  {
+    "id": "08",
+    "name": "Catalogue, settings and enquiries",
+    "model": "Composer",
+    "scope": [
+      "2",
+      "5",
+      "9",
+      "16",
+      "17",
+      "copy8"
+    ],
+    "changes": [
+      "01"
+    ],
+    "screens": [
+      "P02",
+      "P09",
+      "A01",
+      "A07",
+      "A08",
+      "A20",
+      "A21",
+      "A23"
+    ],
+    "brief": "Implement Admin catalogue/variants, supplier-only details, settings, approved PIN lists, occasion templates, editable exact bands, cutoffs, structured HSN and tax inputs. Separate public read model and Admin procurement DTO. Wire public forms and catalogue to API. Add transactional dashboard events with prompt refresh and deep links for enquiry, submitted campaign, paid, issue. No outbound notification engine. Implement abuse controls. Use docs/UI.md.",
+    "tests": "Check empty and unavailable inventory, public API response fields, duplicate SKU, vended item costs absent from public and HR, invalid file, enquiry → one alert → follow-up. Test refresh and tenant scoping."
+  },
+  {
+    "id": "09",
+    "name": "Recipients and imports",
+    "model": "Composer",
+    "scope": [
+      "7"
+    ],
+    "changes": [
+      "10",
+      "11"
+    ],
+    "screens": [
+      "H17",
+      "H18",
+      "H19",
+      "H20",
+      "H30"
+    ],
+    "brief": "Implement tenant master CRUD/deactivate, preview, commit and error report for CSV/XLSX. Match fixtures headers. Validate required budget group, optional department, email, phone, active, optional band, optional employee ID and home-only supplied address. Auto ID internal. Ignore exact example only. Reject malformed, duplicated or unsafe rows. Bound upload and decompressed size. Show row numbers and confirm accepted rows. No birth/join dates. Never sync employee-entered home data back to HR.",
+    "tests": "Load fixtures, test workbook and CSV parity, whitespace/case duplicates, missing group, optional ID, formula-like text, repeated commit, file limits and cross-tenant collisions. Prove template alone imports zero."
+  },
+  {
+    "id": "10",
+    "name": "Campaign drafts and eligibility",
+    "model": "Reason",
+    "scope": [
+      "6",
+      "8",
+      "9",
+      "14",
+      "copy8"
+    ],
+    "changes": [
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "C"
+    ],
+    "screens": [
+      "H03",
+      "H09",
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W12"
+    ],
+    "brief": "Replace demo W01–04 with authorised persisted commands per docs/FLOW.md. Include readable unique sequence, save/resume, optimistic version check, five editable occasions, duplicate with optional participant copy, logo approval version, group allocations, exact pool eligibility, deadline and arrival projection. Implement loading/error/retry. Store approval evidence. Keep funded mutation locked.",
+    "tests": "Test conflicting saves, two bands with one invalid, cutoff warning, duplicate without history or payment, group vs override, disabled products, office ownership, privacy and skipping W02 only with valid branding. Recheck server rules on forged writes."
+  },
+  {
+    "id": "11",
+    "name": "Quote and finance access",
+    "model": "Reason",
+    "scope": [
+      "8",
+      "10",
+      "11",
+      "12",
+      "copy8"
+    ],
+    "changes": [
+      "20"
+    ],
+    "screens": [
+      "W05",
+      "W06",
+      "W10",
+      "W13",
+      "F01",
+      "F02",
+      "F03",
+      "H06",
+      "H08"
+    ],
+    "brief": "Implement transactional Submit and 15-day versioned quote, validated GSTIN format, billing defaults opt-in, snapshot agreement and totals from server. Download accessible PDF with supplier/company details, PO, validity, secure payment-only URL. Before Submit mark preview draft. No tax invoice generation. Implement hashed scoped finance capability, expiry and invalidation. Unpaid edits must refuse in-flight payments until reconciled. Read docs/FLOW.md.",
+    "tests": "Use fixtures/cases.json. Exercise tampered totals, 9 recipients, price change after submit, stale edit, exact expiry, duplicate submit, revoked link, PDF field/PII inspection, unknown rates blocking real payment. Finance cannot access HR APIs."
+  },
+  {
+    "id": "12",
+    "name": "Razorpay activation",
+    "model": "Reason",
+    "scope": [
+      "10",
+      "11",
+      "12",
+      "21",
+      "copy9"
+    ],
+    "changes": [
+      "01",
+      "24",
+      "25"
+    ],
+    "screens": [
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "F01",
+      "F04",
+      "A14"
+    ],
+    "brief": "Integrate standard Checkout via Go-created provider orders for HR and finance. Persist attempts and authenticated raw webhook events. Apply docs/FLOW.md capture transaction, out-of-order handling, reconciliation queue and invalidation. Wire pending status polling and launch receipt, copy action, alert, no unsolicited email. Include retry and cancelled quote UX. Provide recorded synthetic provider fixtures and separate operator sandbox procedure. No live transactions.",
+    "tests": "Test valid, forged signature, wrong order/amount/currency/version, refund reference, failed then retried, browser-only success, duplicate event ID, same capture different IDs, two captures, delayed payment after edit/expiry, concurrent edit and webhook. Assert one activation and one alert."
+  },
+  {
+    "id": "13",
+    "name": "Participation changes and leftovers",
+    "model": "Reason",
+    "scope": [
+      "12",
+      "13",
+      "14"
+    ],
+    "changes": [
+      "03"
+    ],
+    "screens": [
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "A25",
+      "A26",
+      "A24"
+    ],
+    "brief": "Add audited corrections with revocation, same-band eligible swap, all-band late joiners with separate incremental quote, and Admin-only extension/cancellation. Keep existing access unchanged. Reuse 12 for incremental capture. Compute unclaimed amounts by funded entitlement at cutoff, reopening safely on deadline extension. Record manual voucher/refund actions with references, tax pending policy. Flag previously settled exceptions for review.",
+    "tests": "Test selected swap denied, old email token revoked, late joiner pending/paid, deadline race, no duplicate charge, extension reopens only eligible people, cancelled campaign blocks selection and re-running closing job is safe."
+  },
+  {
+    "id": "14",
+    "name": "Employee choice and stock",
+    "model": "Reason",
+    "scope": [
+      "9",
+      "13",
+      "15",
+      "copy9"
+    ],
+    "changes": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "B"
+    ],
+    "screens": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "A09",
+      "A12"
+    ],
+    "brief": "Connect employee app to verified eligibility, deadline sessions, private delivery, exact-band choices, variant review, immutable order and thank-you. Include digital and office paths. Implement stock-out exception per docs/FLOW.md with Admin manual follow-up. Handle expired login for history/Help. Never promise delivery OTP pending approval.",
+    "tests": "Exercise submit race in two tabs, wrong variant, price leakage in JSON, private address access, invalid PIN, acknowledgement replay, stock change either side of commitment, replacement history, selected user after expiry and direct foreign order URLs."
+  },
+  {
+    "id": "15",
+    "name": "Orders and manual communication",
+    "model": "Composer",
+    "scope": [
+      "5",
+      "15",
+      "17",
+      "18",
+      "copy9"
+    ],
+    "changes": [
+      "02",
+      "26",
+      "27",
+      "A"
+    ],
+    "screens": [
+      "A05",
+      "A10",
+      "A11",
+      "A13",
+      "A28",
+      "A29",
+      "A30",
+      "A31",
+      "H05",
+      "H07",
+      "H16",
+      "R07"
+    ],
+    "brief": "Wire Admin company/campaign filters above table, grouping, exact order CSV, print-ready labels and packing PDF scoped by office, procurement grouping, attempts, digital orders, bulk and individual status history. Read docs/FLOW.md. Wire Admin-only invitations and 7/3/1 manual reminders, pending list, URL-encoded WhatsApp link and distinct mark-sent log. HR read-only counts and statuses. No automatic sends.",
+    "tests": "Check mixed-company print selection, named slips, phone encoding, no send on open, mark replay, missing phone, short campaign, skip selected, second failed attempt, bulk Delivered timestamp and history. HR cannot send, access procurement or private addresses."
+  },
+  {
+    "id": "16",
+    "name": "Finance, support and dashboards",
+    "model": "Composer",
+    "scope": [
+      "5",
+      "6",
+      "11",
+      "16",
+      "17",
+      "18",
+      "copy9"
+    ],
+    "changes": [
+      "01",
+      "03",
+      "04",
+      "26",
+      "27"
+    ],
+    "screens": [
+      "A02",
+      "A04",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A22",
+      "H01",
+      "H04",
+      "H21",
+      "H27",
+      "H28",
+      "R08",
+      "R09"
+    ],
+    "brief": "Complete dashboards and all filters, counts, action cards, upcoming occasions, HR and Admin reports, exports, audit and payment exceptions. Admin company notes and paid/no invoice filter. Upload external invoices after close with required unique normalized reference (confirm numbering scope), date and multiple protected PDFs. Wire fixed-topic Help, attachments and private notes. Check docs/UI.md. Replace remaining fixtures in normal entrypoint.",
+    "tests": "Test two simultaneous invoice uploads, multiple invoices, download ID swap, invoice-ready notice, role filters, empty action state, issue photo validation, public abuse throttles, private notes isolation, formula-safe exports and dashboard consistency after reload."
+  },
+  {
+    "id": "17",
+    "name": "Deployment package and persistence",
+    "model": "Reason",
+    "scope": [
+      "4",
+      "20",
+      "21",
+      "24",
+      "31"
+    ],
+    "changes": [
+      "D"
+    ],
+    "screens": [],
+    "brief": "Follow docs/DEPLOY.md. Prepare production container, migrations job, private persistent files, backups and isolated restore scripts, verified app config, operator guide and CI. Validate available adapter on disposable local services. No provider changes or deployment. Prove no demo imports, fixture credentials, private resources or leaked secrets in production build. Document dependency lockfiles, rollback and missing approvals.",
+    "tests": "Run container health, migration on empty and upgrade DB, persistence across restart and restore into fresh namespace including files. Verify no writes to source during restore test. Simulate missing config, storage outage, disallowed origin and deep link refresh."
+  },
+  {
+    "id": "18",
+    "name": "Regression, UAT and handover",
+    "model": "Reason",
+    "scope": [
+      "19",
+      "22",
+      "23",
+      "24",
+      "29",
+      "31"
+    ],
+    "changes": [
+      "D"
+    ],
+    "screens": [],
+    "brief": "Reconcile all screens against docs/MAP.md. Run docs/TEST.md and docs/DEPLOY.md. Add repeatable local load script, cross-role e2e, accessibility and release report keyed to requirement and evidence. Prepare 60–90s dummy-data video script and handover checklist. Separate provider, UAT, capacity and approval blockers. Do not mark an unrun check PASS or deploy.",
+    "tests": "Demonstrate fresh start and prior version upgrade. Run concurrent selection/payment regression, contract and mobile suites. Report observed timing, error rate and restore counts, attach redacted evidence. Every open gate remains a release blocker."
+  }
+]

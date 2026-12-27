@@ -1,0 +1,2 @@
+employee_id,name,email,phone,budget_group,department,active,band,address_line_1,address_line_2,city,state,pin
+EXAMPLE,EXAMPLE ONLY,example@example.com,9000000000,Team,,yes,1500,,,,,

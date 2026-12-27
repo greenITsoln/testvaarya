@@ -1,0 +1,3 @@
+UPDATE platform_settings
+SET value = '{"profile":"local_fixture","version":1,"individualPaise":100000,"officePaise":100000,"individualZero":false,"officeZero":false,"taxPolicy":"uniform","rateBps":1800,"deliveryTaxable":true,"rounding":"half_up","supplier":{"legalName":"Varyaa Local Fixture Supplies","address":"1 Fixture Lane, Lucknow, Uttar Pradesh 226001","gstin":"09AAAAA0000A1Z5","pan":"AAAAA0000A"}}'::jsonb
+WHERE key = 'commercial_pricing';
