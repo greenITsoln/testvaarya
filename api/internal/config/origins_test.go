@@ -37,6 +37,20 @@ func TestStagingAllowsRazorpayTestMode(t *testing.T) {
 	}
 }
 
+func TestProductionAllowsSameHostAPIPath(t *testing.T) {
+	prod := productionConfigMap()
+	prod["FILE_ROOT"] = t.TempDir()
+	prod["WEB_ORIGIN"] = "https://varyaa.vercel.app"
+	prod["PUBLIC_API_ORIGIN"] = "https://varyaa.vercel.app/api"
+	cfg, err := config.LoadFrom(envWith(prod))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := cfg.ValidateRuntime(); err != nil {
+		t.Fatalf("same-site /api routing: %v", err)
+	}
+}
+
 func TestTrustedWebOriginsParsed(t *testing.T) {
 	prod := productionConfigMap()
 	prod["FILE_ROOT"] = t.TempDir()

@@ -69,7 +69,20 @@ func validateDeployedOriginAlignment(c Config) error {
 		return fmt.Errorf("WEB_ORIGIN and PUBLIC_API_ORIGIN must be valid https origins")
 	}
 	if webHost == apiHost {
-		return fmt.Errorf("PUBLIC_API_ORIGIN must be a distinct API host under the same site")
+		apiURL, err := url.Parse(c.PublicAPIOrigin)
+		if err != nil || apiURL.Host == "" {
+			return fmt.Errorf("PUBLIC_API_ORIGIN is invalid")
+		}
+		path := strings.TrimSuffix(apiURL.Path, "/")
+		if path == "" {
+			path = "/"
+		}
+		if path != "/api" && !strings.HasPrefix(path, "/api/") {
+			return fmt.Errorf(
+				"when WEB_ORIGIN and PUBLIC_API_ORIGIN share a host, PUBLIC_API_ORIGIN must use an /api path (same-site routing)",
+			)
+		}
+		return nil
 	}
 	if registrableDomain(webHost) != registrableDomain(apiHost) {
 		return fmt.Errorf("WEB_ORIGIN and PUBLIC_API_ORIGIN must share the same registrable domain")

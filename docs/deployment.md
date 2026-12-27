@@ -8,8 +8,8 @@ See also [DEPLOY.md](DEPLOY.md) (checklist), [hardening.md](hardening.md) (Phase
 
 | Component | Target | Artifact |
 | --- | --- | --- |
-| Browser app | Vercel (static) or Cloudflare Pages | `web/dist/` (`index.html` classic UI) |
-| REST API | Railway | `api/Dockerfile` image |
+| Browser app | Vercel **web** service (static) | `web/dist/` (`index.html` classic UI) |
+| REST API | Vercel **api** service (container) or Railway | `api/Dockerfile` image |
 | Database | Railway managed PostgreSQL | `DATABASE_URL` (server-only) |
 | Private files | Railway volume or approved object storage | `FILE_ROOT` mount |
 
@@ -25,7 +25,7 @@ Set via the provider secret facility. Never commit values or place secrets in Vi
 | `PORT` | yes | Railway injects; API binds `0.0.0.0:$PORT` |
 | `DATABASE_URL` | yes | Managed Postgres URL; not localhost in production |
 | `WEB_ORIGIN` | yes | HTTPS app origin (e.g. `https://varyaa.com`) |
-| `PUBLIC_API_ORIGIN` | yes | HTTPS API origin (e.g. `https://api.varyaa.com`); required by `ValidateRuntime()` |
+| `PUBLIC_API_ORIGIN` | yes | HTTPS API origin. Subdomain (`https://api.example.com`) **or** same host with path (`https://app.vercel.app/api`) for Vercel rewrites |
 | `FILE_ROOT` | yes | **Absolute** persistent path (e.g. `/data/files`); not `var/files` |
 | `SESSION_SECRET` | yes | ≥ 32 chars; rotate after handoff |
 | `OTP_PEPPER` | yes | ≥ 32 chars |
@@ -62,17 +62,39 @@ Alternative: a one-off Railway job running `/app/varyaa migrate` before deploy, 
 - Local backup: `node scripts/ops/db-backup.mjs` (Docker `varyaa-postgres-1`, writes under `tmp/backups/postgres/`).
 - Local restore **drill** (disposable DB only): `node scripts/ops/db-restore-verify.mjs tmp/backups/postgres/<file>.dump` — creates `varyaa_restore_drill_*`, verifies `schema_migrations`, drops it. Never restores over `varyaa` or `varyaa_test`.
 
-## Vercel (frontend — recommended)
+## Vercel (multi-service — recommended)
 
-1. Import the repository; leave the **root directory** at the repo root (uses root `vercel.json`).
-2. Build: `installCommand` / `buildCommand` in `vercel.json` → `npm ci --prefix web` and `npm run build --prefix web`.
-3. Output: `web/dist/` (`varyaa-classic.html` copied to `index.html`).
-4. **Environment (Vercel project):**
-   - `VARYAA_API_ORIGIN` — HTTPS URL of the Railway API (no trailing slash). Used by root `middleware.js` to proxy `/api/*`, `/livez`, `/readyz`.
-   - On the **API**, set `WEB_ORIGIN` to the Vercel deployment URL (e.g. `https://your-app.vercel.app`) so session cookies are first-party.
+Root `vercel.json` declares two services and top-level rewrites (not top-level `buildCommand` / `outputDirectory`).
+
+| Service | Public? | Path | Build |
+| --- | --- | --- | --- |
+| `web` | yes (catch-all) | `/` (static `dist/`) | `npm ci` + `npm run build` in `web/` (classic HTML, **not** Vite SPA) |
+| `api` | yes via rewrite | `/api/*`, `/livez`, `/readyz` | `api/Dockerfile` container |
+
+No **service bindings** are required: the browser calls same-origin `/api/v1/…`; the Go API does not call the web service.
+
+1. Import the repository; **root directory** = repo root.
+2. **Project env (apply to the project; consumed by the `api` container at runtime):** all API variables from the table above, especially `DATABASE_URL` (external Postgres — not on Vercel), `FILE_ROOT` (absolute path writable inside the container), `SESSION_SECRET`, `OTP_PEPPER`, etc.
+3. **Origins for same-domain routing:**
+   - `WEB_ORIGIN` — `https://<your-deployment>.vercel.app` (no trailing slash).
+   - `PUBLIC_API_ORIGIN` — `https://<your-deployment>.vercel.app/api` (required by `ValidateRuntime()`; must include the `/api` path when it shares the web host).
+4. Run migrations before or with the first API deploy (`varyaa migrate` with the same env as production).
 5. Routing is hash-based (`#home`, `#hr`, …); no SPA fallback required.
 6. Design-review sample workspace: append `?review=1` (proto bar + local sample data).
-7. Rollback: redeploy a previous Vercel deployment.
+7. Rollback: redeploy a previous Vercel deployment (web + api roll back together).
+
+### Railway API only (alternative)
+
+If the API stays on Railway, use a separate Vercel project or restore Edge `middleware.js` + single static `web` output — not the current `services` layout.
+
+### Vercel via GitHub Actions (private org repo, personal Hobby)
+
+1. **Link locally (personal scope):** `vercel link` from repo root after `vercel login`.
+2. **GitHub secrets:** `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` from `.vercel/project.json`.
+3. **Workflow:** `.github/workflows/vercel-production.yml` — `vercel pull` → `vercel build --prod` → `vercel deploy --prebuilt --prod`.
+4. Configure API env vars in the Vercel dashboard before the first `vercel pull`.
+
+Production deployment authorisation in [DECISIONS.md](DECISIONS.md) must be **APPROVED** before treating any of this as a production release.
 
 ## Cloudflare Pages (legacy SPA — superseded)
 
@@ -83,6 +105,7 @@ The React SPA and `_redirects` flow are removed. Use Vercel above unless you rei
 Private invoices, logos, and support attachments live on disk via `api/internal/files` (opaque 64-char hex keys, mode `0600`, directory `0700`). The path must survive container replacement:
 
 - **Railway:** volume mount at e.g. `/data/files`; `FILE_ROOT=/data/files`.
+- **Vercel container:** use an absolute path (e.g. `/data/files`) only if you attach durable storage; otherwise uploads are lost on redeploy.
 - **Permissions:** container runs as user `varyaa`; mount must be writable by that uid/gid or use a compatible volume policy.
 
 Local file backup: `node scripts/ops/files-backup.mjs` (archives `FILE_ROOT` under `tmp/backups/files/` with a SHA-256 manifest). Disposable drill, which does not use the developer file root: `node scripts/ops/file-restore-verify.mjs`. Database dump and isolated restore: `node scripts/ops/db-backup.mjs` then `node scripts/ops/db-restore-verify.mjs <dump>`. The restore creates `varyaa_restore_drill_*` and drops it. It refuses `varyaa` and `varyaa_test`.
