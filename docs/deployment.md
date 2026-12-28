@@ -62,9 +62,13 @@ Alternative: a one-off Railway job running `/app/varyaa migrate` before deploy, 
 - Local backup: `node scripts/ops/db-backup.mjs` (Docker `varyaa-postgres-1`, writes under `tmp/backups/postgres/`).
 - Local restore **drill** (disposable DB only): `node scripts/ops/db-restore-verify.mjs tmp/backups/postgres/<file>.dump` — creates `varyaa_restore_drill_*`, verifies `schema_migrations`, drops it. Never restores over `varyaa` or `varyaa_test`.
 
-## Vercel (multi-service — recommended)
+## Vercel
 
-Root `vercel.json` declares two services and top-level rewrites (not top-level `buildCommand` / `outputDirectory`).
+**Prototype / classic UI only:** root `vercel.json` may declare only the `web` service so Preview and Production builds skip the API container. The classic HTML prototype does not call the live API on Vercel.
+
+**Full stack:** copy `vercel.multi-service.json` over `vercel.json` after the entire `api/` tree on the remote matches a compiling checkout (including `api/middleware.go` with `RequestID`).
+
+Root `vercel.multi-service.json` declares two services and top-level rewrites (not top-level `buildCommand` / `outputDirectory`).
 
 | Service | Public? | Path | Build |
 | --- | --- | --- | --- |
