@@ -8,6 +8,8 @@ on:
 jobs:
   gate:
     runs-on: ubuntu-latest
+    env:
+      TMPDIR: /tmp
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,8 +23,25 @@ jobs:
       - name: Install web dependencies
         run: npm ci
         working-directory: web
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+      - name: Kit gate (repo contract checks)
+        run: node scripts/check.mjs 00
+      - name: Ensure PDF font bundle (required for go:embed at compile time)
+        working-directory: api
+        run: |
+          FONT=internal/finance/fonts/DejaVuSans.ttf
+          mkdir -p internal/finance/fonts
+          if [ ! -s "$FONT" ]; then
+            curl -fsSL -o "$FONT" \
+              https://github.com/dejavu-fonts/dejavu-fonts/raw/version_2_37/ttf/DejaVuSans.ttf
+          fi
+          test -s "$FONT"
+      - name: Go vet and unit tests
+        working-directory: api
+        env:
+          TMPDIR: /tmp
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+      - name: Classic frontend build
+        run: npm run build
         working-directory: web
-      - name: Run phase gate
-        run: node scripts/check.mjs 01
