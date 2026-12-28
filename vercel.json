@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "api": {
-      "root": "api",
-      "runtime": "container",
-      "entrypoint": "Dockerfile"
-    },
     "web": {
       "root": "web",
       "installCommand": "npm ci",
@@ -14,24 +9,6 @@
     }
   },
   "rewrites": [
-    {
-      "source": "/livez",
-      "destination": {
-        "service": "api"
-      }
-    },
-    {
-      "source": "/readyz",
-      "destination": {
-        "service": "api"
-      }
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "api"
-      }
-    },
     {
       "source": "/(.*)",
       "destination": {
