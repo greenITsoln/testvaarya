@@ -16,15 +16,13 @@ type packingLine struct {
 }
 
 func renderLabelPDF(labels []labelSheet) ([]byte, int, error) {
-	path, err := finance.PDFFontPath()
-	if err != nil {
-		return nil, 0, err
-	}
 	pdf := fpdf.New("P", "mm", "A4", "")
 	pdf.SetCompression(false)
 	pdf.SetMargins(12, 12, 12)
 	pdf.SetAutoPageBreak(true, 12)
-	pdf.AddUTF8Font("deja", "", path)
+	if err := finance.AddDejaVuFont(pdf); err != nil {
+		return nil, 0, err
+	}
 	if len(labels) == 0 {
 		pdf.AddPage()
 		pdf.SetFont("deja", "", 12)
@@ -58,15 +56,13 @@ func renderLabelPDF(labels []labelSheet) ([]byte, int, error) {
 }
 
 func renderPackingPDF(title string, lines []packingLine) ([]byte, int, error) {
-	path, err := finance.PDFFontPath()
-	if err != nil {
-		return nil, 0, err
-	}
 	pdf := fpdf.New("P", "mm", "A4", "")
 	pdf.SetCompression(false)
 	pdf.SetMargins(12, 14, 12)
 	pdf.SetAutoPageBreak(true, 16)
-	pdf.AddUTF8Font("deja", "", path)
+	if err := finance.AddDejaVuFont(pdf); err != nil {
+		return nil, 0, err
+	}
 	writePackingHeader := func() {
 		pdf.SetFont("deja", "", 14)
 		pdf.CellFormat(0, 8, title, "", 1, "L", false, 0, "")
