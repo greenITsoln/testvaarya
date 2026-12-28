@@ -4,8 +4,6 @@ import (
 	"bytes"
 	_ "embed"
 	"fmt"
-	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -49,15 +47,13 @@ type BandLine struct {
 
 // Render writes a quotation PDF. Issued amounts must already come from a snapshot.
 func Render(doc Document) ([]byte, int, error) {
-	path, err := fontFile()
-	if err != nil {
-		return nil, 0, err
-	}
 	pdf := fpdf.New("P", "mm", "A4", "")
 	pdf.SetCompression(false)
 	pdf.SetMargins(16, 16, 16)
 	pdf.SetAutoPageBreak(true, 18)
-	pdf.AddUTF8Font("deja", "", path)
+	if err := AddDejaVuFont(pdf); err != nil {
+		return nil, 0, err
+	}
 	pdf.AddPage()
 	pdf.SetFont("deja", "", 18)
 	title := "Quotation / Order Summary"
@@ -202,21 +198,11 @@ func groupINR(n int64) string {
 	return strings.Join(parts, ",") + "," + tail
 }
 
-// PDFFontPath returns the bundled UTF-8 font used for operational PDFs.
-func PDFFontPath() (string, error) {
-	return fontFile()
-}
-
-func fontFile() (string, error) {
-	dir := filepath.Join(os.TempDir(), "varyaa-finance-fonts")
-	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return "", err
+// AddDejaVuFont registers the embedded UTF-8 font for operational PDFs.
+func AddDejaVuFont(pdf *fpdf.Fpdf) error {
+	if len(dejaVu) == 0 {
+		return fmt.Errorf("embedded DejaVuSans.ttf is missing from the build")
 	}
-	path := filepath.Join(dir, "DejaVuSans.ttf")
-	if _, err := os.Stat(path); err != nil {
-		if err := os.WriteFile(path, dejaVu, 0o600); err != nil {
-			return "", err
-		}
-	}
-	return path, nil
+	pdf.AddUTF8FontFromBytes("deja", "", dejaVu)
+	return pdf.Error()
 }
