@@ -981,6 +981,7 @@ function participationV(c,admin){
  return `<section class="panel"><div class="between wrap"><h3>Participation</h3>${btn('Refresh','render()','secondary sm')}</div><p>${countSelected(c)} selected · ${open.length} unselected · ${entries.filter(e=>e.latePending).length} awaiting funding</p><p class="small">Home addresses stay private. Correct contacts or replace eligible employees in Recipients.</p><div class="row wrap">${btn('Manage recipients',"viewTab='Recipients';render()",'secondary sm')}${btn('Quotation preview',`quoteV('${c.id}')`,'secondary sm')}${hostedV?btn('Server records','bridgeV()','secondary sm'):''}</div><div class="divider"></div><h3>Unused budget</h3><div class="summary-line"><span>${closed?'Unclaimed':'Unselected so far'}</span><b>${money(amount)}</b></div><p>${closed?esc(c.unusedOutcome||'Awaiting review'):'Settlement is available after selection closes.'}${c.unusedReference?' · '+esc(c.unusedReference):''}</p>${admin&&closed&&amount&&c.paid?btn('Record manual outcome',`unusedDialog('${c.id}',${amount})`,'secondary sm'):''}</section>`
 }
 
+<a href="/other.html" aria-label="Other page"></a>
 
 function bridgeV(recover=false){
  if(!hostedV)return healthV()
